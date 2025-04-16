@@ -69,7 +69,7 @@ impl InputSlice for &[u8] {}
 /// ```rust
 /// use nom_derive::{Parse, nom};
 ///
-/// use nom::IResult;
+/// use nom::{IResult, Parser};
 /// use nom::bytes::complete::take;
 /// use nom::combinator::map_res;
 /// use nom::error::{Error, FromExternalError, ParseError};
@@ -82,7 +82,7 @@ impl InputSlice for &[u8] {}
 /// {
 ///     fn parse(i: &'a [u8]) -> IResult<&'a [u8], Self, E> {
 ///         let (rem, sz) = <u32>::parse(i)?;
-///         let (rem, s) = map_res(take(sz as usize), std::str::from_utf8)(rem)?;
+///         let (rem, s) = map_res(take(sz as usize), std::str::from_utf8).parse(rem)?;
 ///         Ok((rem, MyString(s.to_owned())))
 ///     }
 /// }

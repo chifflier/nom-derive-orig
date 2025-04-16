@@ -373,7 +373,7 @@
 /// # #[derive(Debug,PartialEq)] // for assert_eq!
 /// #[derive(Nom)]
 /// struct S<'a> {
-///   #[nom(Tag(b"TAG"))]
+///   #[nom(Tag(b"TAG" as &[u8]))]
 ///   tag: &'a[u8],
 ///   a: u16,
 ///   b: u16,
@@ -442,7 +442,7 @@
 /// Example (implementing the `Parse` trait manually):
 /// ```rust
 /// # use nom_derive::*;
-/// # use nom::IResult;
+/// # use nom::{IResult, Parser};
 /// # use nom::combinator::map;
 /// # use nom::number::streaming::le_u16;
 /// #
@@ -457,7 +457,7 @@
 ///         map(
 ///             le_u16, // little-endian
 ///             |c| S2{c} // return a struct S2
-///         )(i)
+///         ).parse(i)
 ///     }
 /// }
 ///
