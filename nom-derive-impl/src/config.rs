@@ -4,6 +4,7 @@ use proc_macro2::{Span, TokenStream};
 use syn::{spanned::Spanned, Error};
 
 #[derive(Debug)]
+#[allow(unused)]
 pub struct Config {
     pub struct_name: String,
     /// Endianness for all parsers, if specified

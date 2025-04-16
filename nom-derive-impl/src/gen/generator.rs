@@ -15,6 +15,7 @@ pub(crate) trait Generator {
 
     fn name(&self) -> &Ident;
 
+    #[allow(unused)]
     fn set_debug(&mut self, debug_derive: bool);
 
     fn extra_args(&self) -> Option<&TokenStream>;
