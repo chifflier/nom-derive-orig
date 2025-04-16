@@ -1,6 +1,21 @@
-use nom_derive::nom::error::VerboseError;
+use nom::error::ParseError;
 use nom_derive::nom::IResult;
 use nom_derive::*;
+
+#[derive(Debug, PartialEq)]
+pub enum MyCustomError {
+    Generic,
+}
+
+impl<I> ParseError<I> for MyCustomError {
+    fn from_error_kind(input: I, kind: nom::error::ErrorKind) -> Self {
+        MyCustomError::Generic
+    }
+
+    fn append(input: I, kind: nom::error::ErrorKind, other: Self) -> Self {
+        MyCustomError::Generic
+    }
+}
 
 /// A struct with a generic parameter
 #[derive(Nom, Debug, PartialEq)]
@@ -36,7 +51,7 @@ fn main() {
     );
 
     // test generics: u16 and custom error: VerboseError
-    let rem: IResult<_, _, VerboseError<_>> = StructWithGenericsAndErrors::<u16>::parse(input);
+    let rem: IResult<_, _, MyCustomError> = StructWithGenericsAndErrors::<u16>::parse(input);
     assert_eq!(
         rem.unwrap(),
         (&input[2..], StructWithGenericsAndErrors { t: 0x1u16 })

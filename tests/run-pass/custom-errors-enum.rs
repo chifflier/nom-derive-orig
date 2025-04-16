@@ -1,7 +1,23 @@
+use nom::error::ParseError;
 use nom_derive::nom::bytes::streaming::take;
-use nom_derive::nom::error::{Error, VerboseError};
+use nom_derive::nom::error::Error;
 use nom_derive::nom::IResult;
 use nom_derive::*;
+
+#[derive(Debug, PartialEq)]
+pub enum MyCustomError {
+    Generic,
+}
+
+impl<I> ParseError<I> for MyCustomError {
+    fn from_error_kind(input: I, kind: nom::error::ErrorKind) -> Self {
+        MyCustomError::Generic
+    }
+
+    fn append(input: I, kind: nom::error::ErrorKind, other: Self) -> Self {
+        MyCustomError::Generic
+    }
+}
 
 /// unnamed struct
 #[derive(Debug, PartialEq, Eq, Clone, Copy, Nom)]
@@ -62,7 +78,7 @@ fn main() {
     assert_eq!(rem, (&input[5..], U1::Field1(0x01020304)));
 
     // test error type: VerboseError
-    let rem = U1::parse::<VerboseError<_>>(&input[1..], MessageType(input[0])).unwrap();
+    let rem = U1::parse::<MyCustomError>(&input[1..], MessageType(input[0])).unwrap();
     assert_eq!(rem, (&input[5..], U1::Field1(0x01020304)));
 
     // test lifetime and error type: unit

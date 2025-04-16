@@ -1,6 +1,21 @@
-use nom_derive::nom::error::VerboseError;
+use nom::error::ParseError;
 use nom_derive::nom::IResult;
 use nom_derive::*;
+
+#[derive(Debug, PartialEq)]
+pub enum MyCustomError {
+    Generic,
+}
+
+impl<I> ParseError<I> for MyCustomError {
+    fn from_error_kind(input: I, kind: nom::error::ErrorKind) -> Self {
+        MyCustomError::Generic
+    }
+
+    fn append(input: I, kind: nom::error::ErrorKind, other: Self) -> Self {
+        MyCustomError::Generic
+    }
+}
 
 #[derive(Nom, Debug, PartialEq)]
 // #[nom(DebugDerive)]
@@ -37,11 +52,11 @@ fn main() {
     assert_eq!(rem.unwrap(), (&input[4..], S1 { a: 0x10203 }));
 
     // test error type: VerboseError
-    let rem: IResult<_, _, VerboseError<_>> = S1::parse(input);
+    let rem: IResult<_, _, MyCustomError> = S1::parse(input);
     assert_eq!(rem.unwrap(), (&input[4..], S1 { a: 0x10203 }));
 
     // test lifetimes and error type: VerboseError
-    let rem: IResult<_, _, VerboseError<_>> = StructWithLifetime::parse(input);
+    let rem: IResult<_, _, MyCustomError> = StructWithLifetime::parse(input);
     assert_eq!(
         rem.unwrap(),
         (
@@ -54,7 +69,7 @@ fn main() {
     );
 
     // test two lifetimes and error type: VerboseError
-    let rem: IResult<_, _, VerboseError<_>> = StructWithTwoLifetimes::parse(input);
+    let rem: IResult<_, _, MyCustomError> = StructWithTwoLifetimes::parse(input);
     assert_eq!(
         rem.unwrap(),
         (

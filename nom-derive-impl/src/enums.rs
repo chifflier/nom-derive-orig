@@ -65,7 +65,8 @@ pub(crate) fn get_repr(attrs: &[syn::Attribute]) -> Option<Ident> {
                 syn::Meta::List(ref metalist) => {
                     if let Some(ident) = metalist.path.get_ident() {
                         if ident == "repr" {
-                            for n in metalist.nested.iter() {
+                            let mut tmp = metalist.nested.iter();
+                            if let Some(n) = tmp.next() {
                                 match n {
                                     syn::NestedMeta::Meta(meta) => match meta {
                                         syn::Meta::Path(path) => {
