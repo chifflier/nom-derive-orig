@@ -14,7 +14,7 @@ pub trait InputSlice:
     Input<Item = u8>
 {
 }
-impl<'a> InputSlice for &'a [u8] {}
+impl InputSlice for &[u8] {}
 
 /// Common trait for all parsers in nom-derive
 ///
@@ -227,12 +227,14 @@ where
     fn parse_be(i: I) -> IResult<I, Self, E> {
         map_res(many_m_n(N, N, complete(<T>::parse_be)), |v| {
             Self::try_from(v)
-        }).parse(i)
+        })
+        .parse(i)
     }
     fn parse_le(i: I) -> IResult<I, Self, E> {
         map_res(many_m_n(N, N, complete(<T>::parse_le)), |v| {
             Self::try_from(v)
-        }).parse(i)
+        })
+        .parse(i)
     }
 }
 

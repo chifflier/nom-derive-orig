@@ -106,7 +106,7 @@ impl GenEnum {
         // endianness must be set before parsing struct
         set_object_endianness(name.span(), endianness, &meta, &mut config)?;
 
-        let extra_args = get_extra_args(&meta).map(Clone::clone);
+        let extra_args = get_extra_args(&meta).cloned();
 
         // test endianness validity (not 2 or more)
         validate_endianness(
